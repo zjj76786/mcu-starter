@@ -1,0 +1,38 @@
+name: 功能需求
+description: 提一个改进或新功能
+title: "[Feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景 / 使用场景
+      description: 谁在什么情况下需要它
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案
+      description: 考虑过但放弃的做法及原因
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - 仅接口
+        - 影响现有行为
+        - 需要配套硬件/工具链改动
+    validations:
+      required: true

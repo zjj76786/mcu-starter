@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先查一下有没有重复
+    url: https://github.com/zjj76786/mcu-starter/issues
+    about: 提 issue 前建议先搜一遍已有 issue

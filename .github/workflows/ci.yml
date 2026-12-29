@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**", "fix/**", "chore/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: 编译 + 单元测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装工具链
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake
+
+      - name: 配置
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+
+      - name: 编译
+        run: cmake --build build -j
+
+      - name: 运行测试
+        run: ctest --test-dir build --output-on-failure
+
+      - name: 冒烟运行
+        run: ./build/demo
