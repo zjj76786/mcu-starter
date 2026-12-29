@@ -1,0 +1,26 @@
+# 构建产物
+build/
+build-*/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+
+# 工具链临时文件
+compile_commands.json
+.cache/
+.vscode/
+.idea/
+*.user
+*.swp
+*~
+
+# 系统文件
+Thumbs.db
+.DS_Store
